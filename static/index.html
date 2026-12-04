@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bookora — Limited-Capacity Event Booking</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">BK</span>
+        <div>
+          <h1>Bookora</h1>
+          <p class="subtitle">Atomic Limited-Capacity Event Booking</p>
+        </div>
+      </div>
+      <div id="auth-status" class="auth-status hidden">
+        <span class="user-pill">Signed in as <strong id="current-username"></strong></span>
+        <button id="logout-btn" class="btn btn-secondary btn-sm">Log Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="file-protocol-warning" style="display:none; background:#7f1d1d; color:#fecaca; border:1px solid #ef4444; padding:14px 18px; border-radius:10px; margin-bottom:18px; font-family:sans-serif;">
+      <strong>Backend server required:</strong> You opened <code>index.html</code> directly via <code>file://</code>, so styles, scripts, and API calls cannot load. Start the server and open <a href="http://127.0.0.1:8000" style="color:#fff; font-weight:bold;">http://127.0.0.1:8000</a>.
+    </div>
+    <script>
+      if (window.location.protocol === "file:") {
+        document.getElementById("file-protocol-warning").style.display = "block";
+      }
+    </script>
+    <div id="toast" class="toast hidden" role="status"></div>
+
+    <!-- Auth Gate -->
+    <section id="auth-section" class="card auth-card">
+      <div class="tabs">
+        <button id="tab-login" class="tab active" type="button">Log In</button>
+        <button id="tab-signup" class="tab" type="button">Sign Up</button>
+      </div>
+
+      <form id="auth-form" class="stack">
+        <label>
+          <span>Username</span>
+          <input id="auth-username" type="text" minlength="2" maxlength="64" required placeholder="e.g. alice" />
+        </label>
+        <label>
+          <span>Password</span>
+          <input id="auth-password" type="password" minlength="6" maxlength="128" required placeholder="At least 6 characters" />
+        </label>
+        <button id="auth-submit" class="btn btn-primary" type="submit">Log In</button>
+      </form>
+    </section>
+
+    <!-- Main App -->
+    <section id="app-section" class="hidden">
+      <nav class="nav-tabs">
+        <button class="nav-btn active" data-view="browse" type="button">Browse &amp; Hold Events</button>
+        <button class="nav-btn" data-view="my-bookings" type="button">My Bookings &amp; Holds</button>
+        <button class="nav-btn" data-view="create-event" type="button">Create Event</button>
+      </nav>
+
+      <!-- Browse Events View -->
+      <div id="view-browse" class="view">
+        <div class="section-header">
+          <div>
+            <h2>Live Events</h2>
+            <p class="muted">Real-time seat inventory reconciled against active holds and confirmed bookings.</p>
+          </div>
+          <button id="refresh-events-btn" class="btn btn-secondary btn-sm" type="button">Refresh</button>
+        </div>
+        <div id="events-list" class="grid"></div>
+      </div>
+
+      <!-- My Bookings View -->
+      <div id="view-my-bookings" class="view hidden">
+        <div class="section-header">
+          <div>
+            <h2>My Holds &amp; Bookings</h2>
+            <p class="muted">Confirm active holds before their TTL expires, retry idempotently, or cancel to release seats.</p>
+          </div>
+          <button id="refresh-bookings-btn" class="btn btn-secondary btn-sm" type="button">Refresh</button>
+        </div>
+
+        <h3>Active &amp; Past Holds</h3>
+        <div id="my-holds-list" class="stack-cards"></div>
+
+        <h3 class="mt-lg">Confirmed &amp; Cancelled Bookings</h3>
+        <div id="my-bookings-list" class="stack-cards"></div>
+      </div>
+
+      <!-- Create Event View -->
+      <div id="view-create-event" class="view hidden">
+        <div class="card narrow">
+          <h2>Create a Limited-Capacity Event</h2>
+          <p class="muted">Organise a concert, bus trip, or workshop with a fixed seat capacity.</p>
+          <form id="create-event-form" class="stack">
+            <label>
+              <span>Event Name</span>
+              <input id="event-name" type="text" maxlength="120" required placeholder="e.g. Midnight Synth Concert" />
+            </label>
+            <label>
+              <span>Fixed Seat Capacity</span>
+              <input id="event-capacity" type="number" min="1" max="1000000" required value="10" />
+            </label>
+            <label>
+              <span>Description (optional)</span>
+              <textarea id="event-description" rows="3" maxlength="1000" placeholder="Venue, date, or trip notes"></textarea>
+            </label>
+            <button class="btn btn-primary" type="submit">Create Event</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

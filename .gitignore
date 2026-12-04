@@ -1,0 +1,13 @@
+# Virtual environments & Python caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Local runtime SQLite database & secrets
+booking.db
+booking.db-shm
+booking.db-wal
+.env
